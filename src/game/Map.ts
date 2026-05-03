@@ -19,17 +19,26 @@ export class GameMap {
       {
         id: 'village_elder',
         type: 'villager',
-        position: { x: 300, y: 340 },
-        size: { width: 70, height: 115 },
+        position: { x: 300, y: 330 },
+        size: { width: 70, height: 120 },
         interactive: true,
         questStepId: 'talk_to_villager',
         html: `
           <div class="villager" id="npc-village_elder">
             <div class="villager-marker">❗</div>
-            <div class="villager-head">
+            <div class="villager-body">
               <div class="villager-hat"></div>
+              <div class="villager-head">
+                <div class="villager-eyes">
+                  <div class="villager-eye left"></div>
+                  <div class="villager-eye right"></div>
+                </div>
+              </div>
+              <div class="villager-robe">
+                <div class="villager-inner-robe"></div>
+                <div class="villager-belt-buckle"></div>
+              </div>
             </div>
-            <div class="villager-robe"></div>
           </div>
         `
       },
