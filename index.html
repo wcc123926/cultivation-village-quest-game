@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>修仙村落任务 - 第三视角</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="game-container">
+      <!-- 游戏地图 -->
+      <div id="game-map" class="game-map">
+        <!-- 地图元素会通过JS动态生成 -->
+      </div>
+      
+      <!-- 玩家角色 -->
+      <div id="player" class="player">
+        <div class="player-shadow"></div>
+        <div class="player-body">
+          <div class="player-head"></div>
+          <div class="player-robe"></div>
+        </div>
+      </div>
+      
+      <!-- 任务提示面板 -->
+      <div id="quest-panel" class="quest-panel">
+        <div class="quest-header">
+          <span class="quest-icon">📜</span>
+          <span class="quest-title">当前任务</span>
+        </div>
+        <div id="quest-content" class="quest-content">
+          正在加载任务...
+        </div>
+        <div id="quest-hint" class="quest-hint"></div>
+      </div>
+      
+      <!-- 背包面板 -->
+      <div id="inventory-panel" class="inventory-panel">
+        <div class="inventory-header">
+          <span class="inventory-icon">🎒</span>
+          <span class="inventory-title">背包</span>
+        </div>
+        <div id="inventory-items" class="inventory-items">
+          <!-- 物品会通过JS动态生成 -->
+        </div>
+      </div>
+      
+      <!-- 对话框 -->
+      <div id="dialog-box" class="dialog-box hidden">
+        <div class="dialog-speaker" id="dialog-speaker"></div>
+        <div class="dialog-text" id="dialog-text"></div>
+        <div class="dialog-continue" id="dialog-continue">点击继续 ▼</div>
+      </div>
+      
+      <!-- 操作提示 -->
+      <div id="action-hint" class="action-hint hidden">
+        <span class="action-key" id="action-key"></span>
+        <span class="action-text" id="action-text"></span>
+      </div>
+      
+      <!-- 完成动画 -->
+      <div id="completion-animation" class="completion-animation hidden">
+        <div class="completion-content">
+          <div class="completion-icon">✨</div>
+          <div class="completion-text" id="completion-text"></div>
+        </div>
+      </div>
+      
+      <!-- 移动端控制按钮 -->
+      <div id="mobile-controls" class="mobile-controls">
+        <button id="action-btn" class="action-btn disabled">
+          <span class="action-btn-icon">⚡</span>
+          <span class="action-btn-text">交互</span>
+        </button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
