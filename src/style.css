@@ -268,9 +268,58 @@ html, body {
 
 .villager {
   width: 70px;
-  height: 110px;
+  height: 120px;
+  display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.villager-marker {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  margin-left: -13px;
+  font-size: 26px;
+  animation: bounce 1.2s infinite ease-in-out;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+  z-index: 10;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.villager-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.villager-hat {
+  width: 48px;
+  height: 24px;
+  background: linear-gradient(180deg, #4a3728, #3a2a1e);
+  border-radius: 50% 50% 20% 20%;
+  border: 2px solid #2c1e14;
+  z-index: 5;
+  margin-bottom: -4px;
+  position: relative;
+}
+
+.villager-hat::before {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  margin-left: -27px;
+  width: 54px;
+  height: 8px;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.3), transparent);
+  border-radius: 2px;
 }
 
 .villager-head {
@@ -280,105 +329,56 @@ html, body {
   border-radius: 50%;
   position: relative;
   border: 2px solid #d4a574;
-  z-index: 3;
-}
-
-.villager-head::before {
-  content: '';
-  position: absolute;
-  top: 13px;
-  left: 7px;
-  width: 6px;
-  height: 4px;
-  background: #3d2817;
-  border-radius: 50%;
-}
-
-.villager-head::after {
-  content: '';
-  position: absolute;
-  top: 13px;
-  right: 7px;
-  width: 6px;
-  height: 4px;
-  background: #3d2817;
-  border-radius: 50%;
-}
-
-.villager-hat {
-  position: absolute;
-  top: -18px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 45px;
-  height: 22px;
-  background: linear-gradient(180deg, #4a3728, #3a2a1e);
-  border-radius: 50% 50% 20% 20%;
-  border: 2px solid #2c1e14;
   z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.villager-hat::before {
-  content: '';
-  position: absolute;
-  bottom: -3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 50px;
-  height: 8px;
-  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.3), transparent);
+.villager-eyes {
+  display: flex;
+  justify-content: space-between;
+  width: 24px;
+  margin-top: -2px;
+}
+
+.villager-eye {
+  width: 6px;
+  height: 4px;
+  background: #3d2817;
+  border-radius: 50%;
 }
 
 .villager-robe {
-  width: 55px;
-  height: 65px;
+  width: 56px;
+  height: 68px;
   background: linear-gradient(180deg, #5d4037, #4a3228);
-  border-radius: 8px 8px 12px 12px;
-  margin-top: -8px;
+  border-radius: 8px 8px 14px 14px;
+  margin-top: -6px;
   position: relative;
-  z-index: 2;
+  z-index: 3;
   border: 2px solid #3a2a1e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.villager-robe::before {
-  content: '';
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 25px;
-  height: 30px;
+.villager-inner-robe {
+  width: 26px;
+  height: 32px;
   background: linear-gradient(180deg, #e8d4b8, #d4c4a8);
   border-radius: 0 0 12px 12px;
   border: 1px solid #c4b498;
+  margin-top: 8px;
 }
 
-.villager-robe::after {
-  content: '';
-  position: absolute;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
+.villager-belt-buckle {
   width: 0;
   height: 0;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-top: 10px solid #8b6914;
-}
-
-.villager-marker {
-  position: absolute;
-  top: -45px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 26px;
-  animation: bounce 1.2s infinite ease-in-out;
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(-10px); }
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 11px solid #8b6914;
+  margin-top: -4px;
 }
 
 .player {
@@ -428,7 +428,7 @@ html, body {
   position: absolute;
   top: -14px;
   left: 50%;
-  transform: translateX(-50%);
+  margin-left: -19px;
   width: 38px;
   height: 20px;
   background: linear-gradient(180deg, #2d5a87, #1e3d5c);
@@ -452,7 +452,7 @@ html, body {
   position: absolute;
   top: -8px;
   left: 50%;
-  transform: translateX(-50%);
+  margin-left: -4px;
   width: 8px;
   height: 20px;
   background: linear-gradient(180deg, #c9a227, #8b6914);
@@ -497,7 +497,7 @@ html, body {
   position: absolute;
   top: 5px;
   left: 50%;
-  transform: translateX(-50%);
+  margin-left: -10px;
   width: 20px;
   height: 25px;
   background: linear-gradient(180deg, #87ceeb, #5fa8d3);
@@ -510,7 +510,7 @@ html, body {
   position: absolute;
   bottom: 5px;
   left: 50%;
-  transform: translateX(-50%);
+  margin-left: -12px;
   width: 0;
   height: 0;
   border-left: 12px solid transparent;
@@ -532,8 +532,8 @@ html, body {
 }
 
 @keyframes ribbon-sway {
-  0% { transform: translateX(-50%) rotate(-5deg); }
-  100% { transform: translateX(-50%) rotate(5deg); }
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
 }
 
 .rock {
