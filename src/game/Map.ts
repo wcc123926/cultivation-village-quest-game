@@ -1,4 +1,4 @@
-import { MapElement, Position, ClickEffect } from '../types';
+import { MapElement, Position } from '../types';
 
 export class GameMap {
   private element: HTMLElement;
@@ -19,14 +19,16 @@ export class GameMap {
       {
         id: 'village_elder',
         type: 'villager',
-        position: { x: 300, y: 350 },
-        size: { width: 60, height: 100 },
+        position: { x: 300, y: 340 },
+        size: { width: 70, height: 115 },
         interactive: true,
         questStepId: 'talk_to_villager',
         html: `
           <div class="villager" id="npc-village_elder">
             <div class="villager-marker">❗</div>
-            <div class="villager-head"></div>
+            <div class="villager-head">
+              <div class="villager-hat"></div>
+            </div>
             <div class="villager-robe"></div>
           </div>
         `
@@ -132,7 +134,7 @@ export class GameMap {
         id: 'alchemy_furnace',
         type: 'furnace',
         position: { x: 600, y: 600 },
-        size: { width: 100, height: 120 },
+        size: { width: 100, height: 130 },
         interactive: true,
         questStepId: 'refine_pill',
         html: `
@@ -151,7 +153,7 @@ export class GameMap {
         id: 'rock_1',
         type: 'rock',
         position: { x: 500, y: 250 },
-        size: { width: 40, height: 30 },
+        size: { width: 45, height: 32 },
         interactive: false,
         html: `<div class="rock"></div>`
       },
@@ -159,7 +161,7 @@ export class GameMap {
         id: 'rock_2',
         type: 'rock',
         position: { x: 350, y: 500 },
-        size: { width: 40, height: 30 },
+        size: { width: 45, height: 32 },
         interactive: false,
         html: `<div class="rock"></div>`
       },
@@ -167,7 +169,7 @@ export class GameMap {
         id: 'rock_3',
         type: 'rock',
         position: { x: 750, y: 450 },
-        size: { width: 35, height: 25 },
+        size: { width: 40, height: 28 },
         interactive: false,
         html: `<div class="rock"></div>`
       },
@@ -175,7 +177,7 @@ export class GameMap {
         id: 'flower_1',
         type: 'flower',
         position: { x: 150, y: 300 },
-        size: { width: 20, height: 25 },
+        size: { width: 22, height: 28 },
         interactive: false,
         html: `
           <div class="flower">
@@ -188,7 +190,7 @@ export class GameMap {
         id: 'flower_2',
         type: 'flower',
         position: { x: 450, y: 350 },
-        size: { width: 20, height: 25 },
+        size: { width: 22, height: 28 },
         interactive: false,
         html: `
           <div class="flower">
@@ -201,7 +203,7 @@ export class GameMap {
         id: 'flower_3',
         type: 'flower',
         position: { x: 550, y: 200 },
-        size: { width: 20, height: 25 },
+        size: { width: 22, height: 28 },
         interactive: false,
         html: `
           <div class="flower">
@@ -257,7 +259,7 @@ export class GameMap {
 
   private renderElements(): void {
     this.element.innerHTML = '';
-    
+
     this.elements.forEach((el) => {
       const elementDiv = document.createElement('div');
       elementDiv.className = `map-element ${el.type} ${el.interactive ? 'interactive' : ''}`;
@@ -269,7 +271,7 @@ export class GameMap {
       elementDiv.dataset.elementId = el.id;
       elementDiv.dataset.elementType = el.type;
       elementDiv.innerHTML = el.html;
-      
+
       this.element.appendChild(elementDiv);
     });
   }
@@ -284,7 +286,7 @@ export class GameMap {
       const top = el.position.y;
       const right = left + el.size.width;
       const bottom = top + el.size.height;
-      
+
       if (x >= left && x <= right && y >= top && y <= bottom) {
         return el;
       }
@@ -302,7 +304,7 @@ export class GameMap {
   updateElementState(elementId: string, locked: boolean): void {
     const elementDiv = document.getElementById(`map-element-${elementId}`);
     if (!elementDiv) return;
-    
+
     if (locked) {
       elementDiv.classList.add('locked');
       elementDiv.classList.remove('interactive');
@@ -315,7 +317,7 @@ export class GameMap {
   setElementNearby(elementId: string, nearby: boolean): void {
     const elementDiv = document.getElementById(`map-element-${elementId}`);
     if (!elementDiv) return;
-    
+
     if (nearby) {
       elementDiv.classList.add('nearby');
     } else {
@@ -333,7 +335,7 @@ export class GameMap {
   activateFurnace(): void {
     const fire = document.getElementById('furnace-fire');
     const smoke = document.querySelector('.furnace-smoke');
-    
+
     if (fire) {
       fire.classList.add('active');
     }
@@ -345,7 +347,7 @@ export class GameMap {
   deactivateFurnace(): void {
     const fire = document.getElementById('furnace-fire');
     const smoke = document.querySelector('.furnace-smoke');
-    
+
     if (fire) {
       fire.classList.remove('active');
     }
@@ -361,9 +363,9 @@ export class GameMap {
     effectDiv.id = `click-effect-${effectId}`;
     effectDiv.style.left = `${x}px`;
     effectDiv.style.top = `${y}px`;
-    
+
     this.element.appendChild(effectDiv);
-    
+
     setTimeout(() => {
       const el = document.getElementById(`click-effect-${effectId}`);
       if (el) el.remove();
@@ -373,13 +375,13 @@ export class GameMap {
   scrollTo(centerX: number, centerY: number): void {
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
-    
+
     this.offsetX = centerX - viewportWidth / 2;
     this.offsetY = centerY - viewportHeight / 2;
-    
+
     this.offsetX = Math.max(0, Math.min(this.offsetX, this.mapWidth - viewportWidth));
     this.offsetY = Math.max(0, Math.min(this.offsetY, this.mapHeight - viewportHeight));
-    
+
     this.element.style.transform = `translate(${-this.offsetX}px, ${-this.offsetY}px)`;
   }
 
